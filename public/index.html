@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered Predictive Caching Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-badge">
+          <div class="pulse-dot"></div>
+          <span class="logo-icon">⚡</span>
+        </div>
+        <div>
+          <div class="brand-title">
+            <h1>PredictiveCache <span class="gradient-text">AI</span></h1>
+            <span class="version-tag">PROTOTYPE v1.0</span>
+          </div>
+          <p class="brand-tagline">Our ML model predicts the probability that a resource will be requested again within the next 60 seconds.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="status-chip" id="backendStatusChip">
+          <span class="status-indicator live"></span>
+          <span id="backendName">Connecting...</span>
+        </div>
+        <div class="status-chip" id="aiStatusChip">
+          <span class="status-indicator ai"></span>
+          <span id="aiModelStatus">AI Engine Active</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnPitchModal">
+          <span>🎤 Pitch Guide</span>
+        </button>
+        <button class="btn btn-danger-outline btn-sm" id="btnResetAll">
+          <span>↺ Reset All</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Key Metrics Grid -->
+    <section class="metrics-grid">
+      <!-- Metric 1: Cache Hit Ratio -->
+      <div class="metric-card glass-card">
+        <div class="metric-header">
+          <span class="metric-title">Cache Hit Ratio</span>
+          <span class="metric-icon">🎯</span>
+        </div>
+        <div class="metric-body">
+          <div class="metric-value-group">
+            <span class="metric-number" id="metricHitRatio">0.0%</span>
+            <span class="metric-sub" id="metricHitSub">0 hits / 0 total</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="hitRatioBar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="metric-footer">
+          <span class="badge-success" id="badgeHits">Hits: 0</span>
+          <span class="badge-danger" id="badgeMisses">Misses: 0</span>
+        </div>
+      </div>
+
+      <!-- Metric 2: Latency Improvement -->
+      <div class="metric-card glass-card">
+        <div class="metric-header">
+          <span class="metric-title">Response Time Comparison</span>
+          <span class="metric-icon">⚡</span>
+        </div>
+        <div class="metric-body">
+          <div class="latency-comparison">
+            <div class="latency-item cached">
+              <span class="latency-label">With Cache</span>
+              <span class="latency-val" id="metricCachedLatency">22 ms</span>
+            </div>
+            <div class="latency-divider">vs</div>
+            <div class="latency-item uncached">
+              <span class="latency-label">Without Cache (DB)</span>
+              <span class="latency-val" id="metricUncachedLatency">185 ms</span>
+            </div>
+          </div>
+        </div>
+        <div class="metric-footer">
+          <span class="highlight-tag success" id="metricLatencyReduction">↓ 88% Latency Reduction</span>
+        </div>
+      </div>
+
+      <!-- Metric 3: Database Load Saved -->
+      <div class="metric-card glass-card">
+        <div class="metric-header">
+          <span class="metric-title">Database Load Reduction</span>
+          <span class="metric-icon">🛡️</span>
+        </div>
+        <div class="metric-body">
+          <div class="metric-value-group">
+            <span class="metric-number highlight-accent" id="metricDbReduction">0%</span>
+            <span class="metric-sub" id="metricDbSavedCount">0 database queries saved</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar accent" id="dbReductionBar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="metric-footer">
+          <span class="badge-muted" id="metricDbExecuted">DB Queries Executed: 0</span>
+        </div>
+      </div>
+
+      <!-- Metric 4: AI Dynamic Caching Stats -->
+      <div class="metric-card glass-card">
+        <div class="metric-header">
+          <span class="metric-title">AI Dynamic TTL & Pre-cache</span>
+          <span class="metric-icon">🧠</span>
+        </div>
+        <div class="metric-body">
+          <div class="metric-value-group">
+            <span class="metric-number" id="metricPrecachedCount">0</span>
+            <span class="metric-sub">Proactively Pre-cached Hits</span>
+          </div>
+          <div class="ttl-range-indicator">
+            <span>Dynamic TTL Window: <strong>30s (Low) ↔ 300s (High)</strong></span>
+          </div>
+        </div>
+        <div class="metric-footer">
+          <span class="badge-info" id="metricDynamicUpdates">TTL Re-evaluations: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hackathon Demo Scenarios Section -->
+    <section class="demo-section glass-card">
+      <div class="section-header">
+        <div>
+          <h2>🚀 Hackathon Live Demo Controls</h2>
+          <p class="section-desc">Click these 1-click presentation scenarios to demonstrate the entire intelligent caching lifecycle to judges in real-time.</p>
+        </div>
+        <div class="demo-actions">
+          <button class="btn btn-outline btn-sm" id="btnManualTriggerAll">Fetch All Endpoints</button>
+          <button class="btn btn-outline btn-sm" id="btnClearCache">Clear Cache</button>
+        </div>
+      </div>
+
+      <div class="demo-cards-grid">
+        <!-- Demo 1 -->
+        <div class="demo-scenario-card" id="demoCard1">
+          <div class="demo-badge">DEMO 1</div>
+          <h3>Cold Cache Miss ❌</h3>
+          <p>Evicts <code>/api/products</code> and makes a request. Demonstrates the ~180ms database query roundtrip and subsequent Redis SET.</p>
+          <button class="btn btn-demo btn-demo-1" id="btnRunDemo1">
+            <span class="btn-icon">▶</span> Run Demo 1 (Cold Miss)
+          </button>
+        </div>
+
+        <!-- Demo 2 -->
+        <div class="demo-scenario-card" id="demoCard2">
+          <div class="demo-badge">DEMO 2</div>
+          <h3>Warm Cache Hit ✅</h3>
+          <p>Executes an immediate second request to <code>/api/products</code>. Demonstrates sub-25ms retrieval directly from Redis.</p>
+          <button class="btn btn-demo btn-demo-2" id="btnRunDemo2">
+            <span class="btn-icon">▶</span> Run Demo 2 (Warm Hit)
+          </button>
+        </div>
+
+        <!-- Demo 3 -->
+        <div class="demo-scenario-card highlight-card" id="demoCard3">
+          <div class="demo-badge ai-badge">DEMO 3 (THE CORE AI DEMO)</div>
+          <h3>AI Traffic Surge & Dynamic TTL ⚡</h3>
+          <p>Generates rapid requests on <code>/products</code> and <code>/news</code>. Watch the AI calculate ~94% probability, boost TTL to 300s & trigger proactive pre-caching!</p>
+          <button class="btn btn-demo btn-demo-3" id="btnRunDemo3">
+            <span class="btn-icon">⚡</span> Run Demo 3 (AI Surge)
+          </button>
+        </div>
+      </div>
+
+      <!-- Realtime Scenario Output Terminal -->
+      <div class="demo-terminal" id="demoTerminal" style="display: none;">
+        <div class="terminal-header">
+          <span class="terminal-title" id="terminalScenarioTitle">Scenario Executing...</span>
+          <button class="btn-close-terminal" id="btnCloseTerminal">✕</button>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </div>
+    </section>
+
+    <!-- Architecture & Live Step Flow -->
+    <section class="architecture-section glass-card">
+      <div class="section-header">
+        <div>
+          <h2>System Architecture & Live Execution Flow</h2>
+          <p class="section-desc">Observe the live request pipeline traveling through Express, Redis, Database, Feature Analytics, and the Python ML Model.</p>
+        </div>
+      </div>
+
+      <div class="flowchart-container">
+        <div class="flow-step" id="stepClient">
+          <div class="step-icon">👤</div>
+          <div class="step-title">Client / User</div>
+          <div class="step-sub">HTTP Request</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" id="stepGateway">
+          <div class="step-icon">🌐</div>
+          <div class="step-title">Node + Express</div>
+          <div class="step-sub">API Gateway</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" id="stepCache">
+          <div class="step-icon">⚡</div>
+          <div class="step-title">Redis Cache</div>
+          <div class="step-sub">Check Key & TTL</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" id="stepDb">
+          <div class="step-icon">🗄️</div>
+          <div class="step-title">Primary DB</div>
+          <div class="step-sub">Miss Fetch (180ms)</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" id="stepAnalytics">
+          <div class="step-icon">📊</div>
+          <div class="step-title">Feature Analytics</div>
+          <div class="step-sub">Freq, Recency, Velocity</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" id="stepAi">
+          <div class="step-icon">🧠</div>
+          <div class="step-title">Python ML Engine</div>
+          <div class="step-sub">Predict P(re-request)</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" id="stepDecision">
+          <div class="step-icon">⚙️</div>
+          <div class="step-title">Dynamic TTL Policy</div>
+          <div class="step-sub">30s ↔ 300s / Pre-cache</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Split: AI Predictions Table & Active Cache -->
+    <div class="two-col-layout">
+      <!-- Left: AI Prediction Matrix -->
+      <section class="table-section glass-card">
+        <div class="section-header">
+          <div>
+            <h2>🧠 AI Resource Prediction Matrix</h2>
+            <p class="section-desc">ML model predicts $P(\text{re-requested within 60s})$ to dynamically control caching priority and TTL.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnForceAiEval">Evaluate Now</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="aiPredictionTable">
+            <thead>
+              <tr>
+                <th>Resource Endpoint</th>
+                <th>Reqs (120s)</th>
+                <th>Recency</th>
+                <th>Traffic Velocity</th>
+                <th>AI Prediction Score</th>
+                <th>Dynamic TTL</th>
+                <th>Applied AI Policy</th>
+              </tr>
+            </thead>
+            <tbody id="aiPredictionTableBody">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Active Cache Keys Inspector -->
+      <section class="table-section glass-card">
+        <div class="section-header">
+          <div>
+            <h2>📦 Live Redis Cache Inspector</h2>
+            <p class="section-desc">Current keys in memory/Redis with real-time TTL countdowns and priority tiers.</p>
+          </div>
+          <span class="badge-pill" id="cacheKeyCountBadge">0 Keys Cached</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="cacheKeysTable">
+            <thead>
+              <tr>
+                <th>Cache Key</th>
+                <th>Priority</th>
+                <th>TTL Remaining</th>
+                <th>Hits</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="cacheKeysTableBody">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live Request Audit Feed & Manual Tester -->
+    <div class="two-col-layout mt-4">
+      <!-- Request Audit Stream -->
+      <section class="table-section glass-card flex-2">
+        <div class="section-header">
+          <div>
+            <h2>📡 Real-Time Request Audit Stream</h2>
+            <p class="section-desc">Live log of incoming requests showing hit/miss status, response latency, and applied priority.</p>
+          </div>
+          <span class="live-pulse-badge"><span class="pulse-dot-sm"></span> LIVE</span>
+        </div>
+
+        <div class="table-responsive log-stream-container">
+          <table class="data-table" id="requestLogTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Status</th>
+                <th>Response Time</th>
+                <th>Applied TTL</th>
+                <th>Priority</th>
+              </tr>
+            </thead>
+            <tbody id="requestLogTableBody">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Interactive API Trigger & Traffic Generator -->
+      <section class="control-section glass-card flex-1">
+        <div class="section-header">
+          <div>
+            <h2>🎮 Manual API Tester</h2>
+            <p class="section-desc">Send individual API calls or launch customized traffic bursts.</p>
+          </div>
+        </div>
+
+        <div class="quick-api-buttons">
+          <div class="api-btn-row">
+            <button class="btn btn-api" data-url="/api/products">
+              <span class="method">GET</span> <code>/api/products</code>
+            </button>
+            <button class="btn btn-api" data-url="/api/products/101">
+              <span class="method">GET</span> <code>/api/products/101</code>
+            </button>
+          </div>
+          <div class="api-btn-row">
+            <button class="btn btn-api" data-url="/api/news">
+              <span class="method">GET</span> <code>/api/news</code>
+            </button>
+            <button class="btn btn-api" data-url="/api/users">
+              <span class="method">GET</span> <code>/api/users</code>
+            </button>
+          </div>
+          <div class="api-btn-row">
+            <button class="btn btn-api" data-url="/api/orders">
+              <span class="method">GET</span> <code>/api/orders</code>
+            </button>
+          </div>
+        </div>
+
+        <div class="traffic-generator-box">
+          <h4>Custom Traffic Burst Generator</h4>
+          <div class="form-group">
+            <label for="burstCountSelect">Burst Size (Requests):</label>
+            <select id="burstCountSelect" class="form-control">
+              <option value="5">5 Requests</option>
+              <option value="15" selected>15 Requests</option>
+              <option value="30">30 Requests (Heavy Surge)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Target Endpoints:</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="burstTarget" value="/api/products" checked> /products</label>
+              <label><input type="checkbox" name="burstTarget" value="/api/news" checked> /news</label>
+              <label><input type="checkbox" name="burstTarget" value="/api/users"> /users</label>
+              <label><input type="checkbox" name="burstTarget" value="/api/orders"> /orders</label>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="btnSendCustomBurst">
+            <span>🔥 Fire Traffic Surge</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pitch Guide Modal -->
+    <div class="modal-backdrop" id="pitchModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>🎤 Hackathon Pitch & Presentation Cheat-Sheet</h3>
+          <button class="btn-close-modal" id="btnClosePitchModal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="pitch-card">
+            <h4>💡 The Exact Pitch Line</h4>
+            <blockquote class="pitch-quote">
+              "Our ML model predicts the probability that a resource will be requested again within the next 60 seconds, dynamically optimizing cache priorities, TTLs, and proactive prefetching to eliminate cold misses."
+            </blockquote>
+          </div>
+
+          <div class="pitch-card">
+            <h4>⏱️ 4-Minute Live Demo Walkthrough for Judges</h4>
+            <ol class="pitch-steps">
+              <li><strong>Step 1 (Cold Cache Miss):</strong> Click <em>Demo 1</em>. Explain: "First request hits the database with ~180ms latency. The response is written to Redis via Cache-Aside."</li>
+              <li><strong>Step 2 (Warm Cache Hit):</strong> Click <em>Demo 2</em>. Explain: "The next request is served directly from Redis in sub-25ms — an 88% latency reduction."</li>
+              <li><strong>Step 3 (AI Dynamic TTL & Pre-caching):</strong> Click <em>Demo 3</em>. Explain: "As traffic bursts on <code>/products</code>, our ML model detects high frequency and recency, calculating a 94% re-request probability. It dynamically raises TTL to 300s and pre-caches data, while demoting low-traffic <code>/orders</code> to 30s."</li>
+              <li><strong>Step 4 (Impact Summary):</strong> Show the Database Load Reduction metric (↓ 68%) and explain how predictive caching saves server compute costs.</li>
+            </ol>
+          </div>
+
+          <div class="pitch-card">
+            <h4>❓ Anticipated Judge Questions & Answers</h4>
+            <div class="faq-item">
+              <p><strong>Q: Why not just use standard Redis LRU/LFU?</strong></p>
+              <p><strong>A:</strong> LRU and LFU only react backwards to past evictions once memory is full. Our ML model looks at velocity, inter-arrival time, and recency to proactively pre-fetch high-confidence items <em>before</em> users request them and adjust TTLs dynamically before memory saturation occurs.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="btnDismissPitchModal">Close Guide</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Built for Hackathon Prototype Demonstration • Node.js + Express + Redis + Python ML</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

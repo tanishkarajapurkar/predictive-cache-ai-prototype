@@ -1,0 +1,28 @@
+{
+  "model_type": "RandomForestClassifier",
+  "features": [
+    "frequency",
+    "recency_sec",
+    "avg_interval_sec",
+    "traffic_rate",
+    "hit_ratio",
+    "hour_of_day"
+  ],
+  "metrics": {
+    "accuracy": 0.954,
+    "roc_auc": 0.9933,
+    "precision": 0.9603,
+    "recall": 0.9281,
+    "f1_score": 0.9439
+  },
+  "feature_importances": {
+    "frequency": 0.4077,
+    "recency_sec": 0.1014,
+    "avg_interval_sec": 0.2389,
+    "traffic_rate": 0.2361,
+    "hit_ratio": 0.01,
+    "hour_of_day": 0.006
+  },
+  "sample_count": 7500,
+  "prediction_objective": "Probability that resource is re-requested within next 60 seconds"
+}
