@@ -33,11 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const terminalBody = document.getElementById("terminalBody");
   const btnCloseTerminal = document.getElementById("btnCloseTerminal");
 
-  // Pitch Modal
-  const pitchModal = document.getElementById("pitchModal");
-  const btnPitchModal = document.getElementById("btnPitchModal");
-  const btnClosePitchModal = document.getElementById("btnClosePitchModal");
-  const btnDismissPitchModal = document.getElementById("btnDismissPitchModal");
+ 
 
   // Interactive Buttons
   const btnRunDemo1 = document.getElementById("btnRunDemo1");
@@ -86,14 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     demoTerminal.style.display = "none";
   });
 
-  // Pitch Modal Event Listeners
-  btnPitchModal.addEventListener("click", () => pitchModal.classList.add("open"));
-  btnClosePitchModal.addEventListener("click", () => pitchModal.classList.remove("open"));
-  btnDismissPitchModal.addEventListener("click", () => pitchModal.classList.remove("open"));
-  pitchModal.addEventListener("click", (e) => {
-    if (e.target === pitchModal) pitchModal.classList.remove("open");
-  });
-
+ 
   /**
    * Fetch live statistics from backend
    */

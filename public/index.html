@@ -36,9 +36,7 @@
           <span class="status-indicator ai"></span>
           <span id="aiModelStatus">AI Engine Active</span>
         </div>
-        <button class="btn btn-secondary btn-sm" id="btnPitchModal">
-          <span>🎤 Pitch Guide</span>
-        </button>
+       
         <button class="btn btn-danger-outline btn-sm" id="btnResetAll">
           <span>↺ Reset All</span>
         </button>
@@ -137,7 +135,7 @@
     <section class="demo-section glass-card">
       <div class="section-header">
         <div>
-          <h2>🚀 Hackathon Live Demo Controls</h2>
+          <h2>🚀  Live Demo Controls</h2>
           <p class="section-desc">Click these 1-click presentation scenarios to demonstrate the entire intelligent caching lifecycle to judges in real-time.</p>
         </div>
         <div class="demo-actions">
@@ -394,50 +392,7 @@
       </section>
     </div>
 
-    <!-- Pitch Guide Modal -->
-    <div class="modal-backdrop" id="pitchModal">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <h3>🎤 Hackathon Pitch & Presentation Cheat-Sheet</h3>
-          <button class="btn-close-modal" id="btnClosePitchModal">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="pitch-card">
-            <h4>💡 The Exact Pitch Line</h4>
-            <blockquote class="pitch-quote">
-              "Our ML model predicts the probability that a resource will be requested again within the next 60 seconds, dynamically optimizing cache priorities, TTLs, and proactive prefetching to eliminate cold misses."
-            </blockquote>
-          </div>
 
-          <div class="pitch-card">
-            <h4>⏱️ 4-Minute Live Demo Walkthrough for Judges</h4>
-            <ol class="pitch-steps">
-              <li><strong>Step 1 (Cold Cache Miss):</strong> Click <em>Demo 1</em>. Explain: "First request hits the database with ~180ms latency. The response is written to Redis via Cache-Aside."</li>
-              <li><strong>Step 2 (Warm Cache Hit):</strong> Click <em>Demo 2</em>. Explain: "The next request is served directly from Redis in sub-25ms — an 88% latency reduction."</li>
-              <li><strong>Step 3 (AI Dynamic TTL & Pre-caching):</strong> Click <em>Demo 3</em>. Explain: "As traffic bursts on <code>/products</code>, our ML model detects high frequency and recency, calculating a 94% re-request probability. It dynamically raises TTL to 300s and pre-caches data, while demoting low-traffic <code>/orders</code> to 30s."</li>
-              <li><strong>Step 4 (Impact Summary):</strong> Show the Database Load Reduction metric (↓ 68%) and explain how predictive caching saves server compute costs.</li>
-            </ol>
-          </div>
-
-          <div class="pitch-card">
-            <h4>❓ Anticipated Judge Questions & Answers</h4>
-            <div class="faq-item">
-              <p><strong>Q: Why not just use standard Redis LRU/LFU?</strong></p>
-              <p><strong>A:</strong> LRU and LFU only react backwards to past evictions once memory is full. Our ML model looks at velocity, inter-arrival time, and recency to proactively pre-fetch high-confidence items <em>before</em> users request them and adjust TTLs dynamically before memory saturation occurs.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-secondary" id="btnDismissPitchModal">Close Guide</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="app-footer">
-      <span>Built for Hackathon Prototype Demonstration • Node.js + Express + Redis + Python ML</span>
-    </footer>
-  </div>
 
   <script src="app.js"></script>
 </body>
