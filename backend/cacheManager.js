@@ -1,6 +1,3 @@
-// ===============================================================
-// Cache Manager: Hybrid Redis Client with In-Memory Zero-Config Fallback
-// ===============================================================
 
 const Redis = require("ioredis");
 
